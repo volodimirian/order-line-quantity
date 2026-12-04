@@ -22,13 +22,13 @@ Don't touch `store.ts`, `types.ts` or `check/`. `ErrorCode` already exists in `t
 ## Phase 0: Baseline (no commit) ✅ Done
 Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 passed. Run `npm run check` once to see the starting score: 0/6 and 0/3.
 
-## Phase 1: Endpoint, 404 and 409 ✅ Done (not committed yet)
+## Phase 1: Endpoint, 404 and 409 ✅ Done (c2b06f4)
 - Find the order, then the line. If either is missing, return 404 `NOT_FOUND`.
 - If `order.status !== "draft"`, return 409 `ORDER_NOT_EDITABLE`.
 - Tests: an unknown order, an unknown line, and the submitted order SO-1002 with both a valid and an invalid quantity.
 - Commit: `feat(api): 404 and 409 checks for PATCH order line`
 
-## Phase 2: Endpoint, quantity checks
+## Phase 2: Endpoint, quantity checks ✅ Done (not committed yet)
 - Add a small `isValidQuantity(value: unknown): value is number` helper. If it fails, return 422 `INVALID_QUANTITY`.
 - If `quantity % line.packSize !== 0`, return 422 `NOT_PACK_MULTIPLE`.
 - Tests: the six invalid bodies, plus 13 on a line with a pack size of 6.

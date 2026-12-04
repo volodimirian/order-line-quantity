@@ -10,6 +10,14 @@ type PatchLineBody = { quantity?: unknown };
 type ErrorBody = { error: ErrorCode | "NOT_IMPLEMENTED" };
 type OrderResponse = Response<Order | ErrorBody>;
 
+const MIN_QUANTITY = 1;
+const MAX_QUANTITY = 999;
+
+// A real whole number from 1 to 999: a string like "12", null or 6.5 is not valid.
+function isValidQuantity(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= MIN_QUANTITY && value <= MAX_QUANTITY;
+}
+
 export function createApp(store: Map<string, Order> = createStore()): Express {
   const app: Express = express();
   app.use(express.json());
@@ -39,7 +47,14 @@ export function createApp(store: Map<string, Order> = createStore()): Express {
       // 2. Only a draft order can be edited (checked before the quantity).
       if (order.status !== "draft") return fail(409, "ORDER_NOT_EDITABLE");
 
-      // Steps 3-5 (quantity checks and the update) come in the next phases.
+      // 3. The quantity is missing, not a whole number, or outside 1 to 999.
+      const quantity: unknown = req.body?.quantity;
+      if (!isValidQuantity(quantity)) return fail(422, "INVALID_QUANTITY");
+
+      // 4. The quantity must be a whole number of packs.
+      if (quantity % line.packSize !== 0) return fail(422, "NOT_PACK_MULTIPLE");
+
+      // Step 5 (the update) comes in the next phase.
       res.status(501).json({ error: "NOT_IMPLEMENTED" });
     },
   );
