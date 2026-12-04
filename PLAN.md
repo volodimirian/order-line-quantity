@@ -28,13 +28,13 @@ Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 
 - Tests: an unknown order, an unknown line, and the submitted order SO-1002 with both a valid and an invalid quantity.
 - Commit: `feat(api): 404 and 409 checks for PATCH order line`
 
-## Phase 2: Endpoint, quantity checks ✅ Done (not committed yet)
+## Phase 2: Endpoint, quantity checks ✅ Done (b239c10)
 - Add a small `isValidQuantity(value: unknown): value is number` helper. If it fails, return 422 `INVALID_QUANTITY`.
 - If `quantity % line.packSize !== 0`, return 422 `NOT_PACK_MULTIPLE`.
 - Tests: the six invalid bodies, plus 13 on a line with a pack size of 6.
 - Commit: `feat(api): validate quantity and pack size`
 
-## Phase 3: Endpoint, successful update
+## Phase 3: Endpoint, successful update ✅ Done (not committed yet)
 - Build new `lines` with the changed quantity and recompute `totalCents` as the sum of `quantity * unitPriceCents` over all lines.
 - Save it with `store.set(order.id, updated)` and return 200 with the updated order.
 - Tests: a 200 response whose body and a follow-up `GET` both show the new total, and a store left unchanged after rejected requests.
