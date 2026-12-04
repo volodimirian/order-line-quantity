@@ -34,14 +34,14 @@ Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 
 - Tests: the six invalid bodies, plus 13 on a line with a pack size of 6.
 - Commit: `feat(api): validate quantity and pack size`
 
-## Phase 3: Endpoint, successful update ✅ Done (not committed yet)
+## Phase 3: Endpoint, successful update ✅ Done (542bc0e)
 - Build new `lines` with the changed quantity and recompute `totalCents` as the sum of `quantity * unitPriceCents` over all lines.
 - Save it with `store.set(order.id, updated)` and return 200 with the updated order.
 - Tests: a 200 response whose body and a follow-up `GET` both show the new total, and a store left unchanged after rejected requests.
 - Commit: `feat(api): update line quantity and recalculate order total`
 - Run `npm run check`. Target: T1 6/6.
 
-## Phase 4: Screen, form and saving state
+## Phase 4: Screen, form and saving state ✅ Done (not committed yet)
 - Keep the input value as a string in state, starting at `String(line.quantity)`.
 - Use `<label htmlFor="qty">Quantity</label>` with `<input id="qty" type="number">`, plus a Save button.
 - On click: set `saving`, then `await onSave(Number(value))`, then clear `saving` in `finally`. Keep the button `disabled={saving}` until then.
