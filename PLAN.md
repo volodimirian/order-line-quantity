@@ -47,7 +47,7 @@ Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 
 - On click: set `saving`, then `await onSave(Number(value))`, then clear `saving` in `finally`. Keep the button `disabled={saving}` until then.
 - Commit: `feat(ui): QuantityEditor input and save with disabled state`
 
-## Phase 5: Screen, messages ✅ Done (not committed yet)
+## Phase 5: Screen, messages ✅ Done (babc1b7)
 - Map error codes to the exact `SPEC.md` text. `NOT_PACK_MULTIPLE` uses `line.packSize`, and any other code gets the generic message.
 - On `{ok:false}`, set the error and clear "Saved". On `{ok:true}`, set "Saved" and clear the error.
 - Show the error with `role="alert"` and "Saved" with `role="status"`, only when each is set.
@@ -55,7 +55,7 @@ Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 
 - Commit: `feat(ui): show error and saved messages`
 - Run `npm run check`. Target: T2 3/3.
 
-## Phase 6: Final check
+## Phase 6: Final check ✅ Done (T1 6/6, T2 3/3, compiles, no unsafe shortcuts, check files 04d5a2ed)
 `npm run typecheck` and `npm run check` should show all ✓, with "Unsafe shortcuts: none" and a check-files hash the same as in Phase 0. Commit only if something changed.
 
 ## How to review it
