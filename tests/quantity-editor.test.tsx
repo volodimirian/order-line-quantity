@@ -66,3 +66,52 @@ describe("QuantityEditor: form and saving state", () => {
     expect(s.onSave).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("QuantityEditor: messages", () => {
+  const cases: [string, string][] = [
+    ["INVALID_QUANTITY", "Enter a whole number from 1 to 999."],
+    ["NOT_PACK_MULTIPLE", "Quantity must be a multiple of 6."],
+    ["ORDER_NOT_EDITABLE", "This order can no longer be changed."],
+    ["NOT_FOUND", "Something went wrong. Please try again."],
+    ["SOMETHING_ELSE", "Something went wrong. Please try again."],
+  ];
+  for (const [error, message] of cases) {
+    it(`shows the exact spec text for ${error}, with no "Saved"`, async () => {
+      const s = setup();
+      fireEvent.click(s.button);
+      await s.finish({ ok: false, error });
+      expect(screen.getByRole("alert").textContent).toBe(message);
+      expect(screen.queryByRole("status")).toBeNull();
+    });
+  }
+
+  it('shows "Saved" on success, with no error', async () => {
+    const s = setup();
+    fireEvent.click(s.button);
+    await s.finish({ ok: true, line });
+    expect(screen.getByRole("status").textContent).toBe("Saved");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("an error is replaced by Saved when the next save works", async () => {
+    const s = setup();
+    fireEvent.click(s.button);
+    await s.finish({ ok: false, error: "NOT_PACK_MULTIPLE" });
+    fireEvent.click(s.button);
+    expect(screen.queryByRole("alert")).toBeNull(); // cleared while the new save runs
+    await s.finish({ ok: true, line });
+    expect(screen.getByRole("status").textContent).toBe("Saved");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows the generic message and re-enables Save when onSave throws", async () => {
+    let reject: (reason: Error) => void = () => {};
+    const onSave = vi.fn((_quantity: number): Promise<SaveResult> => new Promise<SaveResult>((_r, rej) => (reject = rej)));
+    render(<QuantityEditor line={line} onSave={onSave} />);
+    const button = screen.getByRole("button", { name: "Save" }) as HTMLButtonElement;
+    fireEvent.click(button);
+    await act(async () => reject(new Error("network down")));
+    expect(screen.getByRole("alert").textContent).toBe("Something went wrong. Please try again.");
+    expect(button.disabled).toBe(false);
+  });
+});

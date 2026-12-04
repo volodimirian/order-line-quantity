@@ -41,13 +41,13 @@ Run `npm install` (or `--ignore-scripts`), then `npm test`, which should show 1 
 - Commit: `feat(api): update line quantity and recalculate order total`
 - Run `npm run check`. Target: T1 6/6.
 
-## Phase 4: Screen, form and saving state ✅ Done (not committed yet)
+## Phase 4: Screen, form and saving state ✅ Done (e4afb17)
 - Keep the input value as a string in state, starting at `String(line.quantity)`.
 - Use `<label htmlFor="qty">Quantity</label>` with `<input id="qty" type="number">`, plus a Save button.
 - On click: set `saving`, then `await onSave(Number(value))`, then clear `saving` in `finally`. Keep the button `disabled={saving}` until then.
 - Commit: `feat(ui): QuantityEditor input and save with disabled state`
 
-## Phase 5: Screen, messages
+## Phase 5: Screen, messages ✅ Done (not committed yet)
 - Map error codes to the exact `SPEC.md` text. `NOT_PACK_MULTIPLE` uses `line.packSize`, and any other code gets the generic message.
 - On `{ok:false}`, set the error and clear "Saved". On `{ok:true}`, set "Saved" and clear the error.
 - Show the error with `role="alert"` and "Saved" with `role="status"`, only when each is set.
